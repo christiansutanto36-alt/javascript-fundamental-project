@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Suhu</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Konversi Suhu</h1>
+        <p>Konversikan suhu ke satuan yang berbeda.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Masukkan Suhu</h2>
+
+            <label for="suhu">Nilai Suhu</label>
+            <input type="number" id="suhu" placeholder="Masukkan suhu">
+
+            <label for="jenis">Jenis Konversi</label>
+            <select id="jenis">
+                <option value="c-f">Celsius ke Fahrenheit</option>
+                <option value="f-c">Fahrenheit ke Celsius</option>
+                <option value="c-k">Celsius ke Kelvin</option>
+            </select>
+
+            <button onclick="konversiSuhu()">Konversikan</button>
+
+            <div id="hasil"></div>
+
+            <p><a href="../index.html">Kembali ke menu utama</a></p>
+        </section>
+    </main>
+
+    <script>
+        function hitungKonversi(nilai, jenis) {
+            if (jenis === "c-f") {
+                return (nilai * 9 / 5) + 32;
+            } else if (jenis === "f-c") {
+                return (nilai - 32) * 5 / 9;
+            } else if (jenis === "c-k") {
+                return nilai + 273.15;
+            }
+        }
+
+        function konversiSuhu() {
+            const suhu = document.getElementById("suhu").value;
+            const jenis = document.getElementById("jenis").value;
+            const hasil = document.getElementById("hasil");
+
+            if (suhu === "") {
+                hasil.innerHTML = "Masukkan nilai suhu terlebih dahulu.";
+                return;
+            }
+
+            const nilai = Number(suhu);
+            const hasilKonversi = hitungKonversi(nilai, jenis);
+
+            let satuan = "";
+
+            if (jenis === "c-f") {
+                satuan = "°F";
+            } else if (jenis === "f-c") {
+                satuan = "°C";
+            } else {
+                satuan = "K";
+            }
+
+            hasil.innerHTML = `
+                <h3>Hasil Konversi</h3>
+                <p>${nilai} menghasilkan:</p>
+                <p><strong>${hasilKonversi.toFixed(2)} ${satuan}</strong></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

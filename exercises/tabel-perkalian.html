@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel Perkalian</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Tabel Perkalian</h1>
+        <p>Menghasilkan tabel perkalian secara otomatis.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Generator Perkalian</h2>
+
+            <label for="angka">Pilih Angka</label>
+            <input type="number" id="angka" placeholder="Contoh: 5">
+
+            <button onclick="buatTabel()">Buat Tabel</button>
+
+            <div id="hasil"></div>
+
+            <p><a href="../index.html">Kembali ke menu utama</a></p>
+        </section>
+    </main>
+
+    <script>
+        function buatTabel() {
+            const input = document.getElementById("angka").value;
+            const angka = Number(input);
+            const hasil = document.getElementById("hasil");
+
+            if (input.trim() === "" || !Number.isInteger(angka)) {
+                hasil.innerHTML = "Masukkan bilangan bulat yang valid.";
+                return;
+            }
+
+            if (angka < 1 || angka > 100) {
+                hasil.innerHTML = "Masukkan angka antara 1 sampai 100.";
+                return;
+            }
+
+            let tabel = "<h3>Tabel Perkalian " + angka + "</h3>";
+
+            for (let i = 1; i <= 10; i++) {
+                tabel += `<p>${angka} × ${i} = <strong>${angka * i}</strong></p>`;
+            }
+
+            hasil.innerHTML = tabel;
+        }
+    </script>
+
+</body>
+</html>

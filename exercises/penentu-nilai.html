@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penentu Nilai</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Penentu Nilai</h1>
+        <p>Menentukan predikat berdasarkan nilai siswa.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Masukkan Nilai</h2>
+
+            <label for="nama">Nama Siswa</label>
+            <input type="text" id="nama" placeholder="Masukkan nama">
+
+            <label for="nilai">Nilai (0–100)</label>
+            <input type="number" id="nilai" placeholder="Contoh: 85">
+
+            <button onclick="tentukanNilai()">Periksa Nilai</button>
+
+            <div id="hasil"></div>
+
+            <p><a href="../index.html">Kembali ke menu utama</a></p>
+        </section>
+    </main>
+
+    <script>
+        function tentukanNilai() {
+            const nama = document.getElementById("nama").value.trim();
+            const nilaiInput = document.getElementById("nilai").value;
+            const nilai = Number(nilaiInput);
+            const hasil = document.getElementById("hasil");
+
+            if (nama === "" || nilaiInput === "") {
+                hasil.innerHTML = "Nama dan nilai harus diisi.";
+                return;
+            }
+
+            if (nilai < 0 || nilai > 100) {
+                hasil.innerHTML = "Nilai harus berada antara 0 sampai 100.";
+                return;
+            }
+
+            let predikat;
+            let keterangan;
+
+            if (nilai >= 90) {
+                predikat = "A";
+                keterangan = "Sangat Baik";
+            } else if (nilai >= 80) {
+                predikat = "B";
+                keterangan = "Baik";
+            } else if (nilai >= 70) {
+                predikat = "C";
+                keterangan = "Cukup";
+            } else if (nilai >= 60) {
+                predikat = "D";
+                keterangan = "Perlu Peningkatan";
+            } else {
+                predikat = "E";
+                keterangan = "Belum Memenuhi";
+            }
+
+            hasil.innerHTML = `
+                <h3>Hasil Penilaian</h3>
+                <p>Nama: ${nama}</p>
+                <p>Nilai: ${nilai}</p>
+                <p>Predikat: <strong>${predikat}</strong></p>
+                <p>Keterangan: ${keterangan}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

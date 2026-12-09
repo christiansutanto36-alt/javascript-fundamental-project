@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Diskon</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Kalkulator Diskon</h1>
+        <p>Hitung harga setelah mendapatkan potongan diskon.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Masukkan Data Barang</h2>
+
+            <label for="harga">Harga Barang (Rp)</label>
+            <input type="number" id="harga" placeholder="Contoh: 100000">
+
+            <label for="diskon">Diskon (%)</label>
+            <input type="number" id="diskon" placeholder="Contoh: 20">
+
+            <button onclick="hitungDiskon()">Hitung Harga</button>
+
+            <div id="hasil"></div>
+
+            <p><a href="../index.html">Kembali ke menu utama</a></p>
+        </section>
+    </main>
+
+    <script>
+        function hitungDiskon() {
+            const harga = Number(document.getElementById("harga").value);
+            const diskon = Number(document.getElementById("diskon").value);
+            const hasil = document.getElementById("hasil");
+
+            if (harga <= 0 || diskon < 0 || diskon > 100) {
+                hasil.innerHTML = "Masukkan harga dan diskon yang valid.";
+                return;
+            }
+
+            const potongan = harga * diskon / 100;
+            const hargaAkhir = harga - potongan;
+
+            hasil.innerHTML = `
+                <h3>Hasil Perhitungan</h3>
+                <p>Harga Awal: Rp ${harga.toLocaleString("id-ID")}</p>
+                <p>Potongan: Rp ${potongan.toLocaleString("id-ID")}</p>
+                <p><strong>Harga Akhir: Rp ${hargaAkhir.toLocaleString("id-ID")}</strong></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

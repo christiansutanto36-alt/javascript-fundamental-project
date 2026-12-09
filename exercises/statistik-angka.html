@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik Angka</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Statistik Angka</h1>
+        <p>Mengolah sekumpulan angka menjadi informasi.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Masukkan Data Angka</h2>
+
+            <label for="angka">Daftar Angka</label>
+            <input
+                type="text"
+                id="angka"
+                placeholder="Contoh: 10, 20, 30, 40, 50"
+            >
+
+            <button onclick="hitungStatistik()">Analisis Angka</button>
+
+            <div id="hasil"></div>
+
+            <p><a href="../index.html">Kembali ke menu utama</a></p>
+        </section>
+    </main>
+
+    <script>
+        function hitungStatistik() {
+            const input = document.getElementById("angka").value;
+            const hasil = document.getElementById("hasil");
+
+            if (input.trim() === "") {
+                hasil.innerHTML = "Masukkan beberapa angka terlebih dahulu.";
+                return;
+            }
+
+            const angka = input.split(",").map(item => Number(item.trim()));
+
+            if (angka.some(item => !Number.isFinite(item))) {
+                hasil.innerHTML = "Pastikan semua data berupa angka yang valid.";
+                return;
+            }
+
+            const total = angka.reduce((jumlah, nilai) => jumlah + nilai, 0);
+            const rataRata = total / angka.length;
+            const terbesar = Math.max(...angka);
+            const terkecil = Math.min(...angka);
+
+            hasil.innerHTML = `
+                <h3>Hasil Analisis</h3>
+                <p>Jumlah Data: ${angka.length}</p>
+                <p>Total: ${total}</p>
+                <p>Rata-rata: ${rataRata.toFixed(2)}</p>
+                <p>Nilai Terbesar: ${terbesar}</p>
+                <p>Nilai Terkecil: ${terkecil}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
